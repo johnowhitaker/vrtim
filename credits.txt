@@ -1,0 +1,92 @@
+T O R N F A L L
+An original WebXR spellcasting playground
+
+The landscapes are fictional. The nearby hills, riverbeds, towers and arches
+are built at runtime. The game calculates the damage and flying debris as
+you play. The wind, thunder, stone impacts and other sounds are synthesized
+in your browser. No film footage or soundtrack is used.
+
+MOUNTAIN HORIZONS
+
+The distant views were rendered from elevation data near Glen Coe,
+Yosemite and Chamonix. We resampled the data, adjusted relief, shaded it
+for each fictional realm and composited it with the skies below.
+These views are artwork, unsuitable for navigation.
+
+Mapzen Terrain Tiles via AWS Open Data
+https://registry.opendata.aws/terrain-tiles/
+
+Europe terrain data produced using Copernicus data and information funded
+by the European Union - EU-DEM layers.
+United Kingdom terrain data © Environment Agency copyright and/or database
+right 2015. All rights reserved.
+United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain
+data courtesy of the U.S. Geological Survey.
+
+PHOTOGRAPHY, SCANS AND MATERIALS
+
+The following Poly Haven assets were adapted for real-time rendering.
+Creative Commons CC0 1.0 Universal
+https://polyhaven.com/license
+
+Skies
+
+Kloppenheim 06 by Greg Zaal
+https://polyhaven.com/a/kloppenheim_06
+Kiara 8 Sunset by Greg Zaal
+https://polyhaven.com/a/kiara_8_sunset
+Pizzo Pernice by Andreas Mischok
+https://polyhaven.com/a/pizzo_pernice
+
+Models and foliage
+
+Rock Moss Set 01 by Kless Gyzen
+https://polyhaven.com/a/rock_moss_set_01
+Coastal Cliff 02 by Rob Tuytel
+https://polyhaven.com/a/coastal_cliff_02
+Coast Land Rocks 03 by Rob Tuytel, Rico Cilliers
+https://polyhaven.com/a/coast_land_rocks_03
+Fir Tree 01 by Rob Tuytel, Rico Cilliers
+https://polyhaven.com/a/fir_tree_01
+Grass Medium 01 by Rob Tuytel, Rico Cilliers
+https://polyhaven.com/a/grass_medium_01
+Wild Rooibos Bush by James Ray Cock, Jenelle van Heerden
+https://polyhaven.com/a/wild_rooibos_bush
+Horse Head by Tina
+https://polyhaven.com/a/horse_head
+Lion Head by Tina
+https://polyhaven.com/a/lion_head
+Bull Head by Tina
+https://polyhaven.com/a/bull_head
+
+Surfaces
+
+Aerial Grass Rock by Rob Tuytel
+https://polyhaven.com/a/aerial_grass_rock
+Aerial Rocks 02 by Rob Tuytel
+https://polyhaven.com/a/aerial_rocks_02
+Dark Rock 02 by Amal Kumar
+https://polyhaven.com/a/dark_rock_02
+Mossy Rock by Rob Tuytel
+https://polyhaven.com/a/mossy_rock
+Rock Face 03 by Dario Barresi, Rico Cilliers
+https://polyhaven.com/a/rock_face_03
+Snow 02 by Rob Tuytel
+https://polyhaven.com/a/snow_02
+Snow Field Aerial by Rob Tuytel
+https://polyhaven.com/a/snow_field_aerial
+Castle Brick 01 by Rob Tuytel
+https://polyhaven.com/a/castle_brick_01
+Rocky Terrain 03 by Amal Kumar
+https://polyhaven.com/a/rocky_terrain_03
+
+ENGINE AND TYPEFACES
+
+Three.js r180  ·  MIT
+License included at lib/THREE-LICENSE.txt
+https://threejs.org/
+
+Cinzel and Manrope  ·  SIL Open Font License 1.1
+Licenses included at lib/cinzel-license.txt and lib/manrope-license.txt
+https://fonts.google.com/specimen/Cinzel
+https://fonts.google.com/specimen/Manrope

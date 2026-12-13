@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111713">
+<meta name="description" content="Raise a hand. Ruin a perfectly good valley. Cast spells in three destructible landscapes on Meta Quest or in your browser.">
+<link rel="canonical" href="https://johnowhitaker.github.io/vrtim/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tornfall · A spellcasting playground">
+<meta property="og:description" content="Raise a hand. Ruin a perfectly good valley. Play on Meta Quest or in your browser.">
+<meta property="og:url" content="https://johnowhitaker.github.io/vrtim/">
+<meta property="og:image" content="https://johnowhitaker.github.io/vrtim/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tornfall's castle overlooking a highland valley.">
+<meta name="twitter:card" content="summary_large_image">
+<title>Tornfall · A spellcasting playground</title>
+<link rel="icon" href="./sigil.svg" type="image/svg+xml">
+<link rel="preload" href="assets/cinzel.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body class="home loading">
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><path d="M12 7C9 5 5 4 2 5v13c4-1 7 0 10 2 3-2 6-3 10-2V5c-4-1-7 0-10 2zm0 0v13"/></symbol>
+<symbol id="quest" viewBox="0 0 24 24"><path d="M5.4 5.8h13.2c1.7 0 2.6 1.2 2.9 3.1l1 6a3 3 0 0 1-3.2 3.4c-3.7 0-4.7-3.8-7.3-3.8s-3.6 3.8-7.3 3.8A3 3 0 0 1 1.5 15l1-6c.3-1.9 1.2-3.1 2.9-3.1z"/><path d="M6 10h2m8 0h2"/></symbol>
+<symbol id="desktop" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M7 21h10m-5-3v3"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6.4 3.7 20 12 6.4 20.3Z" fill="currentColor"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.4 8.4 0 1 1 .5 6"/></symbol>
+<symbol id="larger" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+<symbol id="statue" viewBox="0 0 24 24"><path d="M3 6h18l-9-4zM4 9h16M6 10v8m4-8v8m4-8v8m4-8v8M4 19h16M2 22h20"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 20V6l3 3 3-3 3 3 3-3 3 3 3-3v14h-6v-4a3 3 0 0 0-6 0v4z"/></symbol>
+<symbol id="flame" viewBox="0 0 32 32"><path d="M16 2q2 7-6 13-3 1-2-6Q0 23 12 28c-2-3 0-6 2-8q4-3 4-6c6 7 2 12 1 14q12-4 7-17l-3 4C23 8 20 5 16 2Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="bolt" viewBox="0 0 32 32"><path d="m18 2-13 16h10l-3 12 15-18H17l6-10z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="meteor" viewBox="0 0 32 32"><path d="m29 3-4 14-4-3-1 5-2-4-4-2 4-1-3-3Z" fill="currentColor" stroke="none"/><circle cx="11" cy="21" r="7"/><path d="M7 22q1 3 4 3M4 14l8-9M18 28l10-11"/></symbol>
+</defs></svg>
+<canvas id="view" aria-label="Tornfall 3D landscape"></canvas>
+<div id="shade"></div>
+<header>
+ <div id="brand"><img src="sigil.svg" alt=""><span>Arcane Arts<span class="sep">/</span>Vol. I</span></div>
+ <div id="readout"><span id="region"></span><span id="points">0</span><span class="small"> Havoc</span><span id="sculptures" hidden><span class="divider"></span><svg><use href="#statue"/></svg> <span id="count">0 / 3</span></span></div>
+ <div class="tools">
+ <button class="circle playOnly" id="back" aria-label="Return to realms" title="Return to realms (Esc)"><svg><use href="#home"/></svg></button>
+ <button class="circle playOnly" id="restore" aria-label="Rebuild landscape" title="Rebuild landscape (R)"><svg><use href="#reset"/></svg></button>
+ <button class="circle playOnly" id="full" aria-label="Toggle fullscreen" title="Toggle fullscreen (F)"><svg><use href="#larger"/></svg></button>
+ <button class="circle" id="audio" aria-label="Mute sound" title="Mute sound"><svg><use href="#sound"/></svg></button>
+ <button class="circle" id="how" aria-label="Field guide" title="Field guide (H)"><svg><use href="#help"/></svg></button>
+ </div>
+</header>
+<main id="intro">
+ <div class="kicker"><i></i> A spellcasting playground</div>
+ <h1>Tornfall</h1>
+ <p class="line">Raise a hand. Ruin a perfectly good valley.</p>
+ <div class="choose"><span>Choose a realm</span><i></i></div>
+ <nav id="places" aria-label="Landscapes">
+  <button class="realm chosen" data-id="0" aria-pressed="true"><img src="assets/realm0.jpg" alt=""><span>Briar Glen</span></button>
+  <button class="realm" data-id="1" aria-pressed="false"><img src="assets/realm1.jpg" alt=""><span>Cinderwake</span></button>
+  <button class="realm" data-id="2" aria-pressed="false"><img src="assets/realm2.jpg" alt=""><span>Frostmere</span></button>
+ </nav>
+ <div class="actions">
+  <button class="primary cut" id="begin" disabled><svg><use href="#play"/></svg><span>Play here</span></button>
+  <button class="secondary cut" id="alternate" disabled><svg><use href="#quest"/></svg><span>Play on Quest</span></button>
+ </div>
+ <div class="dispatch" id="dispatch"></div>
+</main>
+<div id="seal"><span></span><span id="placeTitle">The Highlands</span><span></span></div>
+<div id="reticle" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="16" stroke-opacity=".8" stroke-width="1.6"/><path d="M32 7v12m0 26v12M7 32h12m26 0h12" stroke-width="2"/><circle id="meter" cx="32" cy="32" r="21" stroke-dasharray="132" stroke-dashoffset="132" stroke-width="3.5" transform="rotate(-90 32 32)"/><circle cx="32" cy="32" r="2" fill="currentColor"/></svg></div>
+<div id="playbar">
+ <div id="message" role="status"></div>
+ <div id="abilities">
+  <button class="spell active" data-id="0"><svg><use href="#flame"/></svg><span>Rupture</span><kbd>1</kbd></button>
+  <button class="spell" data-id="1"><svg><use href="#bolt"/></svg><span>Tempest</span><kbd>2</kbd></button>
+  <button class="spell" data-id="2"><svg><use href="#meteor"/></svg><span>Starfall</span><kbd>3</kbd></button>
+ </div>
+ <div id="hint">Click to cast &nbsp; · &nbsp; Hold to charge &nbsp; · &nbsp; Right-drag to look</div>
+</div>
+<div id="loader" role="status"><img src="sigil.svg" alt=""><h2>Tornfall</h2><div class="track"><div id="progress"></div></div><p id="loadtext">Raising the realm…</p></div>
+<dialog id="book">
+ <button class="circle dismiss" aria-label="Close"><svg><use href="#close"/></svg></button>
+ <div class="kicker"><i></i> The field guide</div>
+ <h2>How to play</h2>
+ <div class="tabs"><button id="tabvr">Quest 3</button><button id="tabpc">Desktop</button></div>
+ <section id="vrguide">
+  <div id="questAddress"><span>Open this link in Quest Browser</span><strong id="address"></strong>
+   <small id="verify">Choose a realm and select Enter VR. Allow immersive VR if asked.</small>
+   <div id="route"><div class="routeActions">
+    <button id="sendQuest"><svg><use href="#quest"/></svg>Open on Meta Quest</button>
+    <button id="copyLink">Copy link</button></div>
+    <small>The shortcut opens Meta’s site. Sign in there to choose your headset, or copy the link to share it.</small>
+   </div></div>
+   <dl><dt>Trigger or pinch</dt><dd>Aim either hand and release to cast. Hold for a bigger blast.</dd>
+   <dt>Two hands</dt><dd>Charge both hands until a golden line forms. Release either to tear through everything between them.</dd>
+   <dt>Grip</dt><dd>Cycle that hand’s spell.</dd>
+   <dt>A / X</dt><dd>Open the spellbook to change realms, spells or rebuild.</dd>
+   <dt>Thumbstick</dt><dd>Flick sideways to turn 30°.</dd>
+   <dt>Hands only</dt><dd>Look down and pinch the floating Book button. Use the dots to aim.</dd></dl>
+ </section>
+ <section id="pcguide">
+  <dl><dt>Click</dt><dd>Cast at the pointer. Hold to charge and release to fire.</dd>
+  <dt>Shift + drag</dt><dd>Draw a line through the landscape and release to split the earth.</dd>
+  <dt>Right-drag</dt><dd>Look around. You can also use the arrow keys or drag with two fingers on a touchscreen.</dd>
+  <dt>1 / 2 / 3</dt><dd>Rupture blasts the ground. Tempest jumps between targets. Starfall rains meteors.</dd>
+  <dt>R / F</dt><dd>Restore the realm or toggle full screen.</dd>
+  <dt>Esc / H</dt><dd>Return to the title or open this guide.</dd></dl>
+ </section>
+ <p class="objective"><svg><use href="#statue"/></svg><span>Look for a stone horse, lion and bull. Break all three sculptures in one realm for a surprise.</span></p>
+ <label class="gentle"><input type="checkbox" id="gentle">Gentler flashes and fewer particles</label>
+ <div class="footnote">Stationary play · Bright spell effects · <a href="./credits.txt" target="_blank" rel="noopener">Credits</a></div>
+</dialog>
+<noscript>Turn on JavaScript to play Tornfall.</noscript>
+</body></html>

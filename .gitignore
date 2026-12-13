@@ -1,0 +1,8 @@
+.DS_Store
+.runtime/
+*.pem
+*.key
+*.pid
+.env
+.env.*
+node_modules/
